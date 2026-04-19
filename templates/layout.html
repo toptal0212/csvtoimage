@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lottery Cards</title>
+    <style>
+         :root {
+            --canvas-width: 1200px;
+            --bg: #ffffff;
+            --text: #1f1f1f;
+            --muted: #616161;
+            --line: #e5e5e5;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        }
+        
+        .page {
+            width: var(--canvas-width);
+            margin: 0 auto;
+            padding: 36px 40px 28px;
+        }
+        
+        .rank-section+.rank-section {
+            margin-top: 150px;
+        }
+        
+        .rank-wrapper {
+            position: relative;
+        }
+        
+        .rank-title {
+            margin: 0 0 80px;
+            font-size: 36px;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .rank-title span.small-text {
+            font-size: 28px;
+        }
+        
+        p.rank-title-description {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .rank-wrapper {
+            position: relative;
+            padding-top: 18px;
+            width: max-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        span.rank-title-text {
+            font-size: 60px;
+            line-height: 1.1;
+        }
+        
+        .cards-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cards-grid .card {
+            width: calc(50% - 20px);
+        }
+        /* S賞: 1行2枚 */
+        /* .rank-section[data-rank="S"] .cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        } */
+        /* A賞: 1行3枚 */
+        
+        .rank-section[data-rank="A"] .cards-grid .card {
+            width: calc((100% - 40px) / 3);
+        }
+        /* B賞・C賞・D賞: 1行4枚 */
+        
+        .rank-section[data-rank="B"] .cards-grid .card,
+        .rank-section[data-rank="C"] .cards-grid .card,
+        .rank-section[data-rank="D"] .cards-grid .card,
+        .rank-section[data-rank="L"] .cards-grid .card,
+        .rank-section[data-rank="START"] .cards-grid .card {
+            width: calc((100% - 60px) / 4);
+        }
+        
+        .card {
+            position: relative;
+            /* border: 1px solid var(--line); */
+            border-radius: 5px;
+            overflow: hidden;
+            background: #fff;
+            min-width: 0;
+            justify-self: center;
+        }
+        /* 幅は列いっぱい、高さは元画像比率のまま（切り抜きなし） */
+        
+        .card-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #f8f8f8;
+        }
+        
+        .card-num {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 2;
+            padding: 5px 20px;
+            border-radius: 5px;
+            background: #da05dc;
+            color: #fff;
+            font-size: 31px;
+            line-height: 1;
+            font-weight: 700;
+        }
+        
+        .card-labels {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-label {
+            width: fit-content;
+            padding: 3px 15px 1px 15px;
+            border-radius: 5px;
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        .card-label--psa {
+            background: rgb(0, 0, 0);
+            color: #fff;
+        }
+        
+        .card-label--shipping {
+            background: #16a34a;
+            color: #fff;
+        }
+        
+        .footer-notes {
+            margin-top: 26px;
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.45;
+        }
+        
+        .footer-notes-title {
+            text-align: center;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 10px;
+            margin-top: 80px;
+        }
+        
+        .footer-notes-line {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        {{CONTENT}}
+        <footer class="footer-notes">
+            {{FOOTER}}
+        </footer>
+    </main>
+</body>
+
+</html>

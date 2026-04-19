@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lottery Cards</title>
+    <style>
+         :root {
+            --canvas-width: 1200px;
+            --bg: #ffffff;
+            --text: #1f1f1f;
+            --muted: #616161;
+            --line: #e5e5e5;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+        }
+        
+        .page {
+            width: var(--canvas-width);
+            margin: 0 auto;
+            padding: 36px 40px 28px;
+        }
+        
+        .rank-section+.rank-section {
+            margin-top: 28px;
+        }
+        
+        .rank-wrapper {
+            position: relative;
+        }
+        
+        .rank-title {
+            margin: 0 0 14px;
+            font-size: 48px;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .cards-grid {
+            display: grid;
+            gap: 14px;
+            align-items: start;
+            justify-content: center;
+        }
+        /* S賞: 1行2枚 */
+        
+        .rank-section[data-rank="S"] .cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        /* A賞: 1行3枚 */
+        
+        .rank-section[data-rank="A"] .cards-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        /* B賞・C賞・D賞: 1行4枚 */
+        
+        .rank-section[data-rank="B"] .cards-grid,
+        .rank-section[data-rank="C"] .cards-grid,
+        .rank-section[data-rank="D"] .cards-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        
+        .card {
+            position: relative;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            width: 100%;
+            min-width: 0;
+            justify-self: center;
+        }
+        /* 幅は列いっぱい、高さは元画像比率のまま（切り抜きなし） */
+        
+        .card-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #f8f8f8;
+        }
+        
+        .card-num {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            padding: 4px 7px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 22px;
+            line-height: 1;
+            font-weight: 700;
+        }
+        
+        .card-labels {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .card-label {
+            width: fit-content;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        
+        .footer-notes {
+            margin-top: 26px;
+            border-top: 1px solid var(--line);
+            padding-top: 12px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        
+    <section class="rank-section" data-rank="S">
+      <div class="rank-wrapper">
+        <h2 class="rank-title"><span class="rank-title-text">S</span>賞<span class="small-text">の</span>ラインナップ</h2>
+        <p class="rank-title-description">S PRIZE LINEUP</p>
+      </div>
+      <div class="cards-grid rank-s">
+        
+    <article class="card">
+      <div class="card-num">×3</div>
+      <img class="card-image" src="data:image/png;base64,AA==" alt="拡張パック 趁E��ブレイカー ドンファン PSA" />
+      <div class="card-labels"><div class="card-label">PSA10</div></div>
+    </article>
+  
+      </div>
+    </section>
+  
+
+    <section class="rank-section" data-rank="A">
+      <div class="rank-wrapper">
+        <h2 class="rank-title"><span class="rank-title-text">A</span>賞<span class="small-text">の</span>ラインナップ</h2>
+        <p class="rank-title-description">A PRIZE LINEUP</p>
+      </div>
+      <div class="cards-grid rank-a">
+        
+    <article class="card">
+      
+      <img class="card-image" src="data:image/png;base64,AA==" alt="拡張パック 趁E��ブレイカー ドグラー" />
+      <div class="card-labels"><div class="card-label">発送のみ</div></div>
+    </article>
+  
+
+    <article class="card">
+      
+      <img class="card-image" src="data:image/png;base64,AA==" alt="拡張パック 趁E��ブレイカー タマザラシ" />
+      <div class="card-labels"></div>
+    </article>
+  
+
+    <article class="card">
+      
+      <img class="card-image" src="data:image/png;base64,AA==" alt="拡張パック 趁E��ブレイカー タマザラシ" />
+      <div class="card-labels"></div>
+    </article>
+  
+      </div>
+    </section>
+  
+
+
+        <footer class="footer-notes">
+            <div>debug</div>
+        </footer>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "csv-lottery-image-generator",
+  "version": "1.0.0",
+  "description": "Generate lottery/prize JPG images from CSV and card images",
+  "main": "src/generate.js",
+  "scripts": {
+    "generate": "node src/generate.js",
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "csv",
+    "puppeteer",
+    "image-generation"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "express": "^4.21.2",
+    "multer": "^2.1.1",
+    "puppeteer": "^24.5.0"
+  }
+}
